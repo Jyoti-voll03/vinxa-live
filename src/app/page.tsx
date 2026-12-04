@@ -415,11 +415,21 @@ export default function Home() {
               </div>
             ) : (
               <div className="space-y-3">
-                {filteredMeetings.map((meeting) => (
-                  <div
-                    key={meeting.id}
-                    className="rounded-2xl border border-white/10 bg-[#12151d] p-5 transition hover:border-violet-500/30"
-                  >
+               {filteredMeetings.map((meeting) => (
+  <div
+    key={meeting.id}
+    role="button"
+    tabIndex={0}
+    aria-label={`Open meeting ${meeting.title}`}
+    onClick={() => router.push(`/meeting/${meeting.id}`)}
+    onKeyDown={(event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        router.push(`/meeting/${meeting.id}`);
+      }
+    }}
+    className="cursor-pointer rounded-2xl border border-white/10 bg-[#12151d] p-5 transition hover:border-violet-500/30 focus:outline-none focus:ring-2 focus:ring-violet-500"
+  >
                     <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
                       <div className="min-w-0 flex-1">
                         <div className="mb-3 flex flex-wrap items-center gap-3">

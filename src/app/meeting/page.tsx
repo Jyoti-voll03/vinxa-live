@@ -165,6 +165,14 @@ const [savedMeetingCredentials, setSavedMeetingCredentials] =
     const words = alternative?.words ?? [];
     const text = alternative?.transcript?.trim();
 
+    console.log(
+  "VINXA SPEAKER DEBUG:",
+  words.map((word: any) => ({
+    word: word.word,
+    speaker: word.speaker,
+  }))
+   );
+
     if (!text) return;
 
     if (words.length === 0) {
